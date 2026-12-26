@@ -1,6 +1,62 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <!-- Optional, consent-based website analytics -->
+  <script>
+    (function () {
+      var id='G-355ZN1CF87', key='armila_analytics_consent_v1', active=false, choice=null;
+      try { choice=localStorage.getItem(key); } catch(e) {}
+      window['ga-disable-'+id]=choice!=='allow';
+      function start() {
+        if(active) return;
+        active=true;
+        window['ga-disable-'+id]=false;
+        window.dataLayer=window.dataLayer||[];
+        window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+        window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+        window.gtag('js',new Date());
+        var ref='';
+        try { if(document.referrer) ref=new URL(document.referrer).origin+'/'; } catch(e) {}
+        window.gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:ref});
+        var tag=document.createElement('script');
+        tag.async=true;
+        tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
+        document.head.appendChild(tag);
+      }
+      function stop() {
+        window['ga-disable-'+id]=true;
+        if(window.gtag) window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+        document.cookie.split(';').forEach(function(c){
+          var name=c.trim().split('=')[0];
+          if(name==='_ga'||name.indexOf('_ga_')===0){
+            document.cookie=name+'=; Max-Age=0; path=/; SameSite=Lax';
+            document.cookie=name+'=; Max-Age=0; path=/; domain='+location.hostname+'; SameSite=Lax';
+          }
+        });
+      }
+      window.armilaAnalyticsChoice=function(value){
+        if(value===undefined) return choice;
+        choice=value;
+        try { localStorage.setItem(key,value); } catch(e) {}
+        if(value==='allow'){
+          window['ga-disable-'+id]=false;
+          if(active&&window.gtag) window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+          else start();
+        } else stop();
+        return choice;
+      };
+      if(choice==='allow') start();
+    })();
+  </script>
+  <style>
+    .analytics-privacy{margin:15px auto 0;text-align:center;font-size:.82rem;color:#c6b5c9;line-height:1.65}
+    .analytics-privacy a,.analytics-privacy summary{color:#f0d58f;cursor:pointer}
+    .analytics-privacy summary{display:inline-block;text-decoration:underline}
+    .analytics-privacy button{font:inherit;color:#f0d58f;background:transparent;border:1px solid #8c7293;border-radius:5px;padding:3px 10px;margin:3px;cursor:pointer}
+    .analytics-privacy button:focus-visible,.analytics-privacy summary:focus-visible{outline:2px solid #f0d58f;outline-offset:2px}
+    .analytics-privacy p{max-width:760px;margin:8px auto}
+  </style>
+
   <meta name="google-site-verification" content="YZQJaP4VGaytqbj1LtaCy4iEoqMY8-p_DA2GxcJjCp4">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -378,7 +434,16 @@
     <section class="section" id="health"><div class="container"><div class="section-head"><div class="kicker" data-en="Health &amp; Wellness" data-fa="سلامت و تندرستی">Health &amp; Wellness</div><h2 data-en="Health &amp; Wellness" data-fa="سلامت و تندرستی">Health &amp; Wellness</h2><p data-en="A visual guide to heart-healthy choices and sodium awareness." data-fa="راهنمایی تصویری برای انتخاب‌های دوستدار قلب و توجه به سدیم.">A visual guide to heart-healthy choices and sodium awareness.</p></div><div class="gallery-grid"><article class="gallery-card"><a href="assets/health/heart-healthy-blood-pressure.png" target="_blank" rel="noopener"><img class="gallery-image tall" style="aspect-ratio:1122/1402;object-fit:contain" src="assets/health/heart-healthy-blood-pressure.png" loading="lazy" alt="Bilingual Persian-English poster about blood pressure, heart-healthy eating patterns, sodium awareness, and smoking. Educational information, not medical advice."></a><div class="gallery-caption"><h3 data-en="Blood Pressure &amp; Everyday Choices" data-fa="فشار خون و انتخاب‌های روزمره">Blood Pressure &amp; Everyday Choices</h3><p data-en="A visual reminder about heart-healthy eating patterns, sodium awareness, and everyday habits that can affect blood pressure. This educational poster is not a treatment guide." data-fa="یادآوری تصویری دربارهٔ الگوی غذایی دوستدار قلب، توجه به سدیم و عادت‌هایی که می‌توانند بر فشار خون اثر بگذارند. این پوستر آموزشی است و جایگزین توصیهٔ درمانی پزشک نیست.">A visual reminder about heart-healthy eating patterns, sodium awareness, and everyday habits that can affect blood pressure. This educational poster is not a treatment guide.</p></div></article></div></div></section>
     <section class="products" id="message"><div class="container"><div class="kicker" style="color:#f3d89d" data-en="A note to my readers" data-fa="یادداشتی برای خوانندگانم">A note to my readers</div><h2 data-en="Thank you for being here" data-fa="سپاس که اینجا هستید">Thank you for being here</h2><p data-en="I’m glad our paths have crossed. I hope you find a thought, a story, or a few words here that stay with you and make your day a little brighter." data-fa="خوشحالم که مسیرمان به هم رسیده است. امیدوارم اینجا اندیشه، داستان یا چند واژه‌ای پیدا کنید که با شما بماند و روزتان را کمی روشن‌تر کند.">I’m glad our paths have crossed. I hope you find a thought, a story, or a few words here that stay with you and make your day a little brighter.</p><span class="coming" data-en="More books & creations coming soon" data-fa="کتاب‌ها و آثار تازه در راه‌اند">More books & creations coming soon</span></div></section>
   </main>
-  <footer><div class="container footer-inner"><div><div class="footer-name">Mansoureh Aramfard</div><div class="footer-note" data-en="Author · Psychology Graduate · Abstract Painter · Visual Artist · Chemistry Graduate · AI & Creativity Enthusiast" data-fa="نویسنده · کارشناسی ارشد روان‌شناسی · نقاش آبستره · هنرمند تجسمی · دانش‌آموختهٔ شیمی · علاقه‌مند به هوش مصنوعی و خلاقیت">Author · Psychology Graduate · Abstract Painter · Visual Artist · Chemistry Graduate · AI & Creativity Enthusiast</div></div><div class="footer-note">© <span id="year"></span> Mansoureh Aramfard</div><a class="backtop" href="#home" data-en="Back to top ↑" data-fa="بازگشت به بالا ↑">Back to top ↑</a></div></footer>
+  <footer><div class="container footer-inner"><div><div class="footer-name">Mansoureh Aramfard</div><div class="footer-note" data-en="Author · Psychology Graduate · Abstract Painter · Visual Artist · Chemistry Graduate · AI & Creativity Enthusiast" data-fa="نویسنده · کارشناسی ارشد روان‌شناسی · نقاش آبستره · هنرمند تجسمی · دانش‌آموختهٔ شیمی · علاقه‌مند به هوش مصنوعی و خلاقیت">Author · Psychology Graduate · Abstract Painter · Visual Artist · Chemistry Graduate · AI & Creativity Enthusiast</div></div><div class="footer-note">© <span id="year"></span> Mansoureh Aramfard</div><a class="backtop" href="#home" data-en="Back to top ↑" data-fa="بازگشت به بالا ↑">Back to top ↑</a></div><div class="container analytics-privacy" id="analytics-privacy">
+  <span data-en="Optional website analytics:" data-fa="آمارگیری اختیاری وب‌سایت:">Optional website analytics:</span>
+  <button type="button" id="analytics-allow" data-en="Allow" data-fa="می‌پذیرم">Allow</button>
+  <button type="button" id="analytics-decline" data-en="Decline" data-fa="نمی‌پذیرم">Decline</button>
+  <span id="analytics-choice-status" aria-live="polite"></span>
+  <details><summary data-en="Privacy &amp; analytics" data-fa="حریم خصوصی و آمارگیری">Privacy &amp; analytics</summary>
+    <p data-en="With your permission, this website uses Google Analytics 4 to understand visits, approximate country or region, device type, traffic sources, page views, scrolling and outbound link clicks. Google may use cookies and identifiers to process those measurements. Advertising features are disabled. Reports are private, not published on this website. You may decline or change your choice at any time using the buttons above; declining does not restrict site access. The choice itself is stored in your browser. External websites and apps have their own privacy practices." data-fa="با اجازهٔ شما، این وب‌سایت از گوگل آنالیتیکس ۴ برای شناخت بازدیدها، کشور یا منطقهٔ تقریبی، نوع دستگاه، منابع ورود، مشاهدهٔ صفحات، پیمایش و کلیک روی پیوندهای خارجی استفاده می‌کند. گوگل ممکن است برای پردازش این آمار از کوکی‌ها و شناسه‌ها استفاده کند. قابلیت‌های تبلیغاتی غیرفعال هستند. گزارش‌ها خصوصی‌اند و در این وب‌سایت منتشر نمی‌شوند. هر زمان می‌توانید با دکمه‌های بالا انتخاب خود را رد یا تغییر دهید؛ رد کردن، دسترسی به سایت را محدود نمی‌کند. انتخاب شما در مرورگر ذخیره می‌شود. سایت‌ها و اپلیکیشن‌های خارجی قوانین حریم خصوصی خود را دارند.">With your permission, this website uses Google Analytics 4 to understand visits, approximate country or region, device type, traffic sources, page views, scrolling and outbound link clicks. Google may use cookies and identifiers to process those measurements. Advertising features are disabled. Reports are private, not published on this website. You may decline or change your choice at any time using the buttons above; declining does not restrict site access. The choice itself is stored in your browser. External websites and apps have their own privacy practices.</p>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" data-en="How Google processes data" data-fa="نحوهٔ پردازش داده‌ها توسط گوگل">How Google processes data</a>
+  </details>
+</div></footer>
   <script>
     const button=document.getElementById('languageButton');
     const menuButton=document.getElementById('menuButton');
@@ -401,6 +466,23 @@
       video.addEventListener('ended',showPlayButton);
     });
     document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+
+  <script>
+    (function(){
+      var status=document.getElementById('analytics-choice-status');
+      function show(){
+        var value=window.armilaAnalyticsChoice();
+        status.dataset.en=value==='allow'?'Allowed':value==='decline'?'Declined':'Not active until you allow';
+        status.dataset.fa=value==='allow'?'پذیرفته شد':value==='decline'?'رد شد':'تا پذیرش شما غیرفعال است';
+        status.textContent=document.documentElement.lang==='fa'?status.dataset.fa:status.dataset.en;
+        document.getElementById('analytics-allow').setAttribute('aria-pressed',String(value==='allow'));
+        document.getElementById('analytics-decline').setAttribute('aria-pressed',String(value==='decline'));
+      }
+      document.getElementById('analytics-allow').addEventListener('click',function(){window.armilaAnalyticsChoice('allow');show();});
+      document.getElementById('analytics-decline').addEventListener('click',function(){window.armilaAnalyticsChoice('decline');show();});
+      show();
+    })();
   </script>
 </body>
 </html>
